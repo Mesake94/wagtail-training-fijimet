@@ -1,0 +1,8 @@
+# Ignore environment variables
+.env
+
+# Ignore virtual environment
+.venv
+
+# ignore database files
+app/db.sqlite3
