@@ -20,4 +20,4 @@ COPY . .
 # make sure the code is owned by the appuser
 RUN chown -R appuser:appuser /app
 
-USER appuser
+USER appuser 

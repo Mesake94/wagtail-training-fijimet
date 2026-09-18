@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+
+{% block content %}
+    <h1>{{ page.title }}</h1>
+
+    {% if page.category %}
+        <p><strong>Category:</strong> {{ page.category.name }}</p>
+    {% endif %}
+    {% if page.issued_at %}
+        <p><strong>Issued:</strong> {{ page.issued_at }}</p>
+    {% endif %}
+
+    {% if page.summary %}
+        <div class="summary">{{ page.summary|richtext }}</div>
+    {% endif %}
+
+    {% for block in page.body %}
+        {% if block.block_type == "heading" %}
+            <h2>{{ block.value }}</h2>
+        {% elif block.block_type == "paragraph" %}
+            <div>{{ block.value|richtext }}</div>
+        {% elif block.block_type == "alert" %}
+            <div class="alert">{{ block.value }}</div>
+        {% endif %}
+    {% endfor %}
+
+    {% if page.contact_offices.all %}
+        <h2>Contact offices</h2>
+        <ul>
+            {% for office in page.contact_offices.all %}
+                <li>
+                    {{ office.office_name }}
+                    {% if office.phone %} — {{ office.phone }}{% endif %}
+                    {% if office.email %} — {{ office.email }}{% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if page.disclaimer %}
+        <h2>{{ page.disclaimer.title }}</h2>
+        <div>{{ page.disclaimer.body|richtext }}</div>
+    {% endif %}
+{% endblock %}

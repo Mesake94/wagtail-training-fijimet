@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+
+{% block content %}
+    <h1>{{ page.title }}</h1>
+    {% if page.area_name %}
+        <p><strong>Area:</strong> {{ page.area_name }}</p>
+    {% endif %}
+
+    {% for block in page.body %}
+        {% if block.block_type == "heading" %}
+            <h2>{{ block.value }}</h2>
+        {% elif block.block_type == "paragraph" %}
+            <div>{{ block.value|richtext }}</div>
+        {% elif block.block_type == "alert" %}
+            <div class="alert">{{ block.value }}</div>
+        {% endif %}
+    {% endfor %}
+{% endblock %}

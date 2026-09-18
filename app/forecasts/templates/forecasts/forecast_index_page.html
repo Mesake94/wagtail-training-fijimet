@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+
+{% block content %}
+    <h1>{{ page.title }}</h1>
+    {% if page.intro %}
+        <div class="intro">{{ page.intro|richtext }}</div>
+    {% endif %}
+
+    <ul class="plain">
+        {% for forecast in forecasts %}
+            <li>
+                <a href="{% pageurl forecast %}">{{ forecast.title }}</a>
+            </li>
+        {% empty %}
+            <li>No published forecasts yet.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
