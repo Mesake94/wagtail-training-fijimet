@@ -2,7 +2,7 @@
 {% load wagtailcore_tags %}
 
 {% block content %}
-    <h1>{{ page.title }}</h1>
+    <h1>{{ page.title }} | {{page.subtitle}}</h1>
     {% if page.intro %}
         <div class="intro">{{ page.intro|richtext }}</div>
     {% endif %}
@@ -16,4 +16,12 @@
             <li>No published forecasts yet.</li>
         {% endfor %}
     </ul>
+
+    {{example_text}}
+
+    {% for number in numbers %}
+        <p style="color: red;">{{number}}</p>
+    {% endfor %}
+
+    {{requirements}}
 {% endblock %}

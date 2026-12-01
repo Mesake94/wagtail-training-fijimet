@@ -8,11 +8,12 @@ from wagtail.models import Page
 
 class ForecastIndexPage(Page):
     """Lists child ForecastPage entries under /forecasts/."""
-
     intro = RichTextField(blank=True)
+    subtitle = models.CharField(max_length=128, blank=True)
 
     content_panels = Page.content_panels + [
         FieldPanel("intro"),
+        FieldPanel("subtitle"),
     ]
 
     subpage_types = ["forecasts.ForecastPage"]
